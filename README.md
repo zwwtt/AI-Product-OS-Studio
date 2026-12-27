@@ -29,3 +29,15 @@
 ## 本地运行
 
 直接打开 `index.html` 即可体验。需要服务端功能时，解压源码包并参阅其中的使用与展示指南。
+
+## 本地真实模型工作台
+
+仓库根目录包含 Node.js 18+ 服务端和编排器。GitHub Pages 继续提供无需密钥的模拟演示。
+
+1. 复制 `.env.example` 为 `.env`，填写 `DEEPSEEK_API_KEY` 和 `ZHIPUAI_API_KEY`。密钥仅由本地 Node 服务读取。
+2. 运行 `node studio-server.mjs`，打开 http://127.0.0.1:4173 。
+3. 新建项目，在工作流中心选择真实模型，确认资料授权后运行。模型调用可能产生费用。
+
+可通过 `DEEPSEEK_MODEL` 和 `GLM_MODEL` 调整模型。默认示例为 deepseek-flash 和 glm-4-flash，需确认账户拥有对应权限。也可运行 `node studio-engine.mjs --demo --out .data/demo` 测试离线流程。
+
+`.env`、运行记录和密钥文件已加入 Git 忽略列表。请勿将密钥写入前端、截图或提交至仓库。曾公开或发送到聊天的密钥应撤销并重新生成。真实运行记录保存在本地 `.data/runs`，请自行管理其中的需求资料。
